@@ -25,13 +25,18 @@ embedding_model = GoogleGenerativeAIEmbeddings(
     model="models/gemini-embedding-001"
 )
 
-vectorstore = FAISS.from_documents(documents=all_docs, embedding=embedding_model)
+vectorstore = FAISS.from_documents(
+    documents=all_docs, 
+    embedding=embedding_model
+)
+
 similarity_retriever = vectorstore.as_retriever(search_type="similarity", search_kwargs={"k": 5})
 
 multiquery_retriever = MultiQueryRetriever.from_llm(
     retriever=vectorstore.as_retriever(search_kwargs={"k": 5}),
     llm=ChatGoogleGenerativeAI(model="gemini-2.5-flash")
 )
+
 query = "How to improve energy levels and maintain balance?"
 
 # Retrieve results
