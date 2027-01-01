@@ -9,7 +9,7 @@ from dotenv import load_dotenv
 
 load_dotenv()
 
-video_id = "_HQ2H_0Ayy0" # only the ID
+video_id = "T-D1OfcDW1M" # only the ID
 try:
     
     transcript_list = YouTubeTranscriptApi().fetch(video_id, languages=["en"])
@@ -66,7 +66,7 @@ parallel_chain = RunnableParallel({
     'question': RunnablePassthrough()
 })
 
-parallel_chain.invoke('what is retrieval')
+# parallel_chain.invoke('what is retrieval')
 parser = StrOutputParser()
 main_chain = parallel_chain | prompt | llm | parser
 result = main_chain.invoke('Can you summarize the video')
